@@ -1,4 +1,4 @@
-https://docs.lavasoftware.org/lava/genindex 
+https://docs.lavasoftware.org/lava/genindex.html 
 
 Index
 =====
