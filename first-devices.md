@@ -5,19 +5,19 @@ Adding your first devices[¶](#adding-your-first-devices "Permalink to this head
 
 Caution
 
-**Do not rush**. **Always** start with QEMU testing, then add a real device which is well supported by LAVA. Purchase and integrate one of the [standard known devices](standard-armmp-ramdisk-bbb.html#standard-known-devices). Take time to learn what is required to automate a [DUT](glossary.html#term-dut). Avoid rushing into adding your own new [device type](glossary.html#term-device-type). When you have a LAVA instance which has successfully run a few dozen test jobs using `QEMU` and a standard known device, then consider how to [integrate a new device-type into LAVA](device-integration.html#adding-new-device-types).
+**Do not rush**. **Always** start with QEMU testing, then add a real device which is well supported by LAVA. Purchase and integrate one of the [standard known devices](standard-armmp-ramdisk-bbb#standard-known-devices). Take time to learn what is required to automate a [DUT](glossary#term-dut). Avoid rushing into adding your own new [device type](glossary#term-device-type). When you have a LAVA instance which has successfully run a few dozen test jobs using `QEMU` and a standard known device, then consider how to [integrate a new device-type into LAVA](device-integration#adding-new-device-types).
 
 Requirements[¶](#requirements "Permalink to this headline")
 -----------------------------------------------------------
 
 You need to be familiar with these sections:
 
-1.  [First steps installing LAVA](first-installation.html#installation)
-2.  [Creating a pipeline worker](pipeline-server.html#setting-up-pipeline-instance).
-3.  [Adding devices to a worker](pipeline-server.html#adding-pipeline-devices-to-worker)
-4.  [Superuser](installing_on_debian.html#create-superuser)
-5.  [Logging In](first_steps.html#logging-in) (as superuser)
-6.  [Device types](devicetypes.html#device-types) and [Database elements for a device type](devicetypes.html#device-type-elements)
+1.  [First steps installing LAVA](first-installation#installation)
+2.  [Creating a pipeline worker](pipeline-server#setting-up-pipeline-instance).
+3.  [Adding devices to a worker](pipeline-server#adding-pipeline-devices-to-worker)
+4.  [Superuser](installing_on_debian#create-superuser)
+5.  [Logging In](first_steps#logging-in) (as superuser)
+6.  [Device types](devicetypes#device-types) and [Database elements for a device type](devicetypes#device-type-elements)
 
 Django administration interface[¶](#django-administration-interface "Permalink to this headline")
 -------------------------------------------------------------------------------------------------
@@ -37,7 +37,7 @@ The django administrative interface offers links back to your LAVA instance _if_
 Start with a known device type[¶](#start-with-a-known-device-type "Permalink to this headline")
 -----------------------------------------------------------------------------------------------
 
-It is tempting to jump straight in with your one-off special device which nobody else has managed to automate yet but a fresh install **needs** to be tested with a known working configuration. Setting up known working devices and learning how to modify the [first job](first-job.html#first-job-definition) is essential to deciding how to best configure a new device. It is also **recommended** to setup another known device type which is similar to the device you want to add as there are different steps required for certain types of device.
+It is tempting to jump straight in with your one-off special device which nobody else has managed to automate yet but a fresh install **needs** to be tested with a known working configuration. Setting up known working devices and learning how to modify the [first job](first-job#first-job-definition) is essential to deciding how to best configure a new device. It is also **recommended** to setup another known device type which is similar to the device you want to add as there are different steps required for certain types of device.
 
 This first QEMU device can be configured on the existing worker which is always available on the master. Subsequent devices can be added to other workers and devices can be shuffled between workers, subject to limitations of physical connections.
 
@@ -46,16 +46,16 @@ This first QEMU device can be configured on the existing worker which is always 
 QEMU is always recommended as the first device to be set up on any LAVA instance for a few reasons:
 
 1.  QEMU requires no external hardware or software configuration (until a network bridge becomes desirable)
-2.  QEMU requires only a minimal [device dictionary](glossary.html#term-device-dictionary).
+2.  QEMU requires only a minimal [device dictionary](glossary#term-device-dictionary).
 3.  Test images for use with QEMU are readily available and relatively easy to modify.
 
 See also
 
-[Creating a gold standard image](gold-standards.html#creating-gold-standard-files) and [Create a device in the database](#create-device-database).
+[Creating a gold standard image](gold-standards#creating-gold-standard-files) and [Create a device in the database](#create-device-database).
 
 #### Create a Device Type[¶](#create-a-device-type "Permalink to this headline")
 
-Prior to adding any devices, admins should add suitable [device types](glossary.html#term-device-type) to the database. The device type name should match a jinja2 template file in:
+Prior to adding any devices, admins should add suitable [device types](glossary#term-device-type) to the database. The device type name should match a jinja2 template file in:
 
 /etc/lava\-server/dispatcher\-config/device\-types/
 
@@ -63,7 +63,7 @@ If an existing template does not exist, a new template will need to be created.
 
 See also
 
-[Device types](devicetypes.html#device-types)
+[Device types](devicetypes#device-types)
 
 You can then either use the [web admin interface](#django-admin-interface) or the `lava-server` command line to add device types.
 
@@ -78,7 +78,7 @@ The django administrative interface is accessed from the `Administration` link i
 1.  Scroll down to the group labeled `LAVA_SCHEDULER_APP`.
 2.  Click on `Device types`
 
-Just before you add the device type, take a look at the available [elements of a device type](devicetypes.html#device-type-elements):
+Just before you add the device type, take a look at the available [elements of a device type](devicetypes#device-type-elements):
 
 *   Name
 *   Has health check
@@ -132,7 +132,7 @@ On the command line, you can add device types (for instance a QEMU type device w
 
 lava-server manage devices add --device-type qemu --worker <worker> qemu01
 
-If a [health check](glossary.html#term-health-check) is already defined, the device will start running a health check immediately. Alternatively, specify the `offline` option to set the initial state:
+If a [health check](glossary#term-health-check) is already defined, the device will start running a health check immediately. Alternatively, specify the `offline` option to set the initial state:
 
 lava-server manage devices add --offline --device-type qemu --worker <worker> qemu01
 
@@ -145,7 +145,7 @@ See `lava-server manage help devices` for more options.
 
 #### Adding a dictionary to the first QEMU device[¶](#adding-a-dictionary-to-the-first-qemu-device "Permalink to this headline")
 
-For the first device, a simple [device dictionary](glossary.html#term-device-dictionary) can be used to provide the device-specific details on top of the template:
+For the first device, a simple [device dictionary](glossary#term-device-dictionary) can be used to provide the device-specific details on top of the template:
 
 {% extends 'qemu.jinja2' %}
 {% set mac\_addr \= '52:54:00:12:34:59' %}
@@ -157,7 +157,7 @@ For the first device, a simple [device dictionary](glossary.html#term-device-dic
     
     See also
     
-    [Overriding device configuration](simple-admin.html#overriding-device-configuration)
+    [Overriding device configuration](simple-admin#overriding-device-configuration)
     
 *   The MAC address needs to differ for each device of this type across all instances on the same subnet.
     
@@ -174,7 +174,7 @@ This dictionary does not include a setting to use a `tap` device which means tha
 
 See also
 
-[Creating a device dictionary for the device](pipeline-admin.html#create-device-dictionary) to export and modify a device dictionary, [Updating a device dictionary](pipeline-admin.html#updating-device-dictionary) to import a device dictionary into the database for use with a new or existing device, [Checking your templates](pipeline-admin.html#checking-templates) for help with types of devices other than QEMU and [Device type templates](pipeline-admin.html#device-type-templates) for help with how the device dictionary works with the device-type templates.
+[Creating a device dictionary for the device](pipeline-admin#create-device-dictionary) to export and modify a device dictionary, [Updating a device dictionary](pipeline-admin#updating-device-dictionary) to import a device dictionary into the database for use with a new or existing device, [Checking your templates](pipeline-admin#checking-templates) for help with types of devices other than QEMU and [Device type templates](pipeline-admin#device-type-templates) for help with how the device dictionary works with the device-type templates.
 
 Once updated, the device dictionary is added to the Device view in the administrative interface under the Advanced Properties section at the base of the page.
 
@@ -185,11 +185,11 @@ The core principles remain the same as for QEMU, the main differences are in the
 
 See also
 
-[Writing Health Checks for devices](healthchecks.html#health-checks) - each time a new device type is added to an instance, a health check test job needs to be defined.
+[Writing Health Checks for devices](healthchecks#health-checks) - each time a new device type is added to an instance, a health check test job needs to be defined.
 
 See also
 
-[Growing your lab](growing_your_lab.html#growing-your-lab), including [How many devices is too many for one worker?](growing_your_lab.html#lab-scaling).
+[Growing your lab](growing_your_lab#growing-your-lab), including [How many devices is too many for one worker?](growing_your_lab#lab-scaling).
 
 ### Check existing instances[¶](#check-existing-instances "Permalink to this headline")
 
