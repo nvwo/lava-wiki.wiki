@@ -1,7 +1,7 @@
 https://manpages.debian.org/testing/lava-server/index.html   
 
 # Manpages of lava-server in Debian testing  
-- [lava-daemon(1)](./lava-daemon.md)  
-- [lava-master(1)](./lava-master.md)   
-- [lava-server(1)](./lava-server.md)  
+- [lava-daemon(1)](https://github.com/nvwo/lava-wiki/wiki/lava-daemon)  
+- [lava-master(1)](https://github.com/nvwo/lava-wiki/wiki/lava-master)   
+- [lava-server(1)](https://github.com/nvwo/lava-wiki/wiki/lava-server)  
  
